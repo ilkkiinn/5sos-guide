@@ -1,635 +1,740 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Made from the 5SOS guide for Ilkin</title>
-  <style>
-    :root {
-      --bg: #050505;
-      --panel: rgba(28,28,30,.74);
-      --panel2: rgba(44,44,46,.58);
-      --line: rgba(255,255,255,.10);
-      --text: #f5f5f7;
-      --muted: rgba(245,245,247,.64);
-      --muted2: rgba(245,245,247,.42);
-      --red: #ff375f;
-      --green: #30d158;
-      --radius: 24px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Made from the 5SOS guide for Ilkin</title>
+<style>
+:root {
+  color-scheme: dark;
+  --text:#f5f5f7;
+  --muted:rgba(245,245,247,.64);
+  --muted2:rgba(245,245,247,.42);
+  --line:rgba(255,255,255,.11);
+  --panel:rgba(24,24,27,.74);
+  --accent:#ff2d55;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { background:#050505; }
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% -8%, rgba(255,45,85,.26), transparent 330px),
+    radial-gradient(circle at 88% 4%, rgba(255,159,10,.13), transparent 310px),
+    linear-gradient(180deg,#171719 0%,#09090a 36%,#050505 100%);
+  overflow-x:hidden;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:-35px;
+  background-image:var(--active-cover);
+  background-size:cover;
+  background-position:center;
+  filter:blur(68px) saturate(1.14);
+  opacity:.18;
+  transform:scale(1.12);
+  z-index:-2;
+  transition:background-image .22s ease;
+}
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.58);
+  z-index:-1;
+}
+button { font:inherit; }
+.app {
+  width:min(1120px,100%);
+  margin:0 auto;
+  padding:max(16px,env(safe-area-inset-top)) 16px calc(30px + var(--safe-bottom));
+}
+.topbar {
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:var(--muted2);
+  font-size:13px;
+  margin-bottom:16px;
+}
+.topbar strong { color:var(--text); font-size:15px; }
+.grid {
+  display:grid;
+  grid-template-columns:355px minmax(0,1fr);
+  gap:26px;
+  align-items:start;
+}
+.hero {
+  position:sticky;
+  top:18px;
+}
+.hero-card {
+  border:1px solid var(--line);
+  border-radius:32px;
+  background:rgba(20,20,22,.66);
+  backdrop-filter:blur(24px);
+  padding:16px;
+  box-shadow:0 26px 70px rgba(0,0,0,.38);
+}
+.cover {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:24px;
+  display:block;
+  background:#222;
+  box-shadow:0 18px 50px rgba(0,0,0,.42);
+}
+h1 {
+  margin:22px 0 0;
+  font-size:clamp(42px,6vw,63px);
+  line-height:.93;
+  letter-spacing:-.064em;
+  font-weight:850;
+}
+.bio {
+  margin:12px 0 0;
+  color:var(--muted);
+  line-height:1.5;
+  font-size:16px;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.stat {
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:rgba(255,255,255,.065);
+  padding:14px;
+  backdrop-filter:blur(20px);
+}
+.stat b {
+  display:block;
+  font-size:25px;
+  letter-spacing:-.045em;
+}
+.stat span {
+  display:block;
+  margin-top:3px;
+  color:var(--muted2);
+  font-size:12px;
+}
+.panel {
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:rgba(16,16,18,.74);
+  backdrop-filter:blur(24px);
+  overflow:hidden;
+  box-shadow:0 22px 70px rgba(0,0,0,.30);
+}
+.panel-head {
+  position:sticky;
+  top:0;
+  z-index:3;
+  padding:18px 18px 12px;
+  border-bottom:1px solid var(--line);
+  background:rgba(16,16,18,.88);
+  backdrop-filter:blur(24px);
+}
+.panel-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:14px;
+}
+.panel-title h2 {
+  margin:0;
+  font-size:24px;
+  letter-spacing:-.04em;
+}
+.panel-title p {
+  margin:4px 0 0;
+  color:var(--muted2);
+  font-size:13px;
+}
+.count {
+  color:var(--muted2);
+  font-size:13px;
+  white-space:nowrap;
+}
+.filters {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:14px 0 2px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.filters::-webkit-scrollbar { display:none; }
+.filter {
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  color:var(--text);
+  background:rgba(255,255,255,.07);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:13px;
+  cursor:pointer;
+}
+.filter.active {
+  background:var(--text);
+  color:#050505;
+  border-color:var(--text);
+  font-weight:700;
+}
+.tracklist { padding:4px 0 8px; }
+.album-label {
+  padding:18px 18px 8px;
+  color:var(--muted2);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.track {
+  width:100%;
+  border:0;
+  border-bottom:1px solid rgba(255,255,255,.065);
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  padding:9px 14px 9px 18px;
+  display:grid;
+  grid-template-columns:24px 48px minmax(0,1fr) auto;
+  gap:11px;
+  align-items:center;
+  cursor:pointer;
+}
+.track:active { background:rgba(255,255,255,.13); }
+.track.active { background:rgba(255,255,255,.10); }
+.number {
+  color:var(--muted2);
+  font-size:13px;
+  text-align:right;
+}
+.mini-cover {
+  width:48px;
+  height:48px;
+  border-radius:9px;
+  object-fit:cover;
+  background:#222;
+}
+.track-main { min-width:0; }
+.track-name {
+  font-weight:670;
+  font-size:15px;
+  letter-spacing:-.012em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.track-note {
+  margin-top:3px;
+  color:var(--muted2);
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.score {
+  font-weight:760;
+  font-size:14px;
+}
+.desktop-detail {
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:rgba(16,16,18,.74);
+  backdrop-filter:blur(24px);
+  padding:16px;
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:14px;
+  align-items:start;
+}
+.detail-cover {
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:18px;
+  background:#222;
+}
+.eyebrow {
+  color:var(--muted2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.desktop-detail h3,.sheet h3 {
+  margin:0;
+  font-size:25px;
+  line-height:1.05;
+  letter-spacing:-.04em;
+}
+.meta {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+.bar {
+  margin:14px 0;
+  height:8px;
+  background:rgba(255,255,255,.105);
+  border-radius:999px;
+  overflow:hidden;
+}
+.bar span {
+  display:block;
+  height:100%;
+  width:var(--score);
+  background:linear-gradient(90deg,var(--accent),#ff9f0a);
+  border-radius:999px;
+}
+.note {
+  color:rgba(245,245,247,.84);
+  line-height:1.54;
+  font-size:15px;
+  margin:0;
+}
+.backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.42);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+  z-index:50;
+}
+.backdrop.show {
+  opacity:1;
+  pointer-events:auto;
+}
+.sheet {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:60;
+  border-radius:28px 28px 0 0;
+  border:1px solid var(--line);
+  border-bottom:0;
+  background:rgba(22,22,24,.93);
+  backdrop-filter:blur(28px);
+  box-shadow:0 -20px 70px rgba(0,0,0,.45);
+  padding:10px 18px calc(20px + var(--safe-bottom));
+  transform:translateY(108%);
+  transition:transform .24s ease;
+  display:none;
+  max-height:82vh;
+  overflow:auto;
+}
+.sheet.show { transform:translateY(0); }
+.handle {
+  width:42px;
+  height:5px;
+  border-radius:999px;
+  background:rgba(255,255,255,.22);
+  margin:2px auto 14px;
+}
+.sheet-top {
+  display:grid;
+  grid-template-columns:82px 1fr;
+  gap:14px;
+  align-items:center;
+}
+.sheet-cover {
+  width:82px;
+  height:82px;
+  border-radius:18px;
+  object-fit:cover;
+  background:#222;
+}
+.close {
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+  color:var(--text);
+  cursor:pointer;
+}
+.sheet-note {
+  margin-top:16px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  border-radius:20px;
+  padding:15px;
+}
+.sheet-note small {
+  display:block;
+  color:var(--muted2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.summary {
+  margin-top:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg, rgba(255,45,85,.18), rgba(255,159,10,.09));
+  border-radius:22px;
+  padding:16px;
+}
+.summary h3 {
+  margin:0;
+  font-size:21px;
+  letter-spacing:-.03em;
+}
+.summary p {
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
 
-    * { box-sizing: border-box; }
+@media (max-width:820px) {
+  .app {
+    padding-left:0;
+    padding-right:0;
+    padding-top:max(10px,env(safe-area-inset-top));
+  }
+  .topbar {
+    padding:0 16px;
+    margin-bottom:8px;
+  }
+  .grid {
+    display:block;
+  }
+  .hero {
+    position:static;
+    padding:0 16px;
+  }
+  .hero-card {
+    display:grid;
+    grid-template-columns:128px 1fr;
+    gap:16px;
+    align-items:end;
+    padding:0;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    backdrop-filter:none;
+  }
+  .cover {
+    border-radius:22px;
+    box-shadow:0 18px 40px rgba(0,0,0,.42);
+  }
+  h1 {
+    margin:0;
+    font-size:37px;
+    line-height:.96;
+    letter-spacing:-.058em;
+  }
+  .bio {
+    font-size:14px;
+    line-height:1.4;
+    margin-top:9px;
+  }
+  .stats {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:7px;
+    margin-top:16px;
+  }
+  .stat {
+    padding:10px 8px;
+    border-radius:16px;
+    text-align:center;
+    background:rgba(255,255,255,.07);
+  }
+  .stat b {
+    font-size:18px;
+  }
+  .stat span {
+    font-size:10.5px;
+    line-height:1.1;
+  }
+  .summary {
+    display:none;
+  }
+  .panel {
+    margin-top:16px;
+    border-radius:24px 24px 0 0;
+    border-left:0;
+    border-right:0;
+    border-bottom:0;
+    background:rgba(11,11,13,.76);
+  }
+  .panel-head {
+    padding:16px 16px 10px;
+  }
+  .panel-title h2 {
+    font-size:25px;
+  }
+  .filters {
+    margin-left:-2px;
+  }
+  .track {
+    grid-template-columns:22px 44px minmax(0,1fr) auto;
+    gap:10px;
+    padding:9px 14px;
+  }
+  .mini-cover {
+    width:44px;
+    height:44px;
+    border-radius:8px;
+  }
+  .track-name {
+    font-size:15px;
+  }
+  .track-note {
+    max-width:100%;
+    font-size:12.5px;
+  }
+  .score {
+    font-size:13px;
+  }
+  .desktop-detail {
+    display:none;
+  }
+  .sheet {
+    display:block;
+  }
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 14% 10%, rgba(255,55,95,.22), transparent 28rem),
-        radial-gradient(circle at 80% 8%, rgba(90,200,250,.16), transparent 30rem),
-        linear-gradient(180deg, #151516 0%, #050505 42%, #020202 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: var(--active-cover);
-      background-size: cover;
-      background-position: center;
-      filter: blur(55px) saturate(1.1);
-      opacity: .20;
-      transform: scale(1.12);
-      z-index: -2;
-      transition: background-image .35s ease;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.56);
-      z-index: -1;
-    }
-
-    .page {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 34px 0 56px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #ff375f, #ff9f0a);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      letter-spacing: -.06em;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .hero {
-      position: sticky;
-      top: 24px;
-    }
-
-    .cover-wrap {
-      position: relative;
-      border-radius: 32px;
-      overflow: hidden;
-      box-shadow: 0 34px 80px rgba(0,0,0,.56);
-      background: #1c1c1e;
-    }
-
-    .cover-wrap img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-    }
-
-    .playlist-title {
-      margin: 24px 0 8px;
-      font-size: clamp(42px, 5vw, 66px);
-      line-height: .92;
-      letter-spacing: -.06em;
-      font-weight: 850;
-    }
-
-    .bio {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 16px;
-      max-width: 34rem;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .stat {
-      padding: 15px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255,255,255,.06);
-      backdrop-filter: blur(24px);
-    }
-
-    .stat b {
-      display: block;
-      font-size: 24px;
-      letter-spacing: -.04em;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--muted2);
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .filter {
-      appearance: none;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: rgba(255,255,255,.07);
-      border-radius: 999px;
-      padding: 9px 13px;
-      cursor: pointer;
-      font: inherit;
-      font-size: 13px;
-      transition: .18s ease;
-    }
-
-    .filter:hover,
-    .filter.active {
-      background: rgba(255,255,255,.18);
-      border-color: rgba(255,255,255,.24);
-    }
-
-    .music-panel {
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      overflow: hidden;
-      background: rgba(20,20,22,.68);
-      backdrop-filter: blur(30px);
-      box-shadow: 0 22px 70px rgba(0,0,0,.32);
-    }
-
-    .panel-head {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .panel-head h2 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -.03em;
-    }
-
-    .panel-head p {
-      margin: 5px 0 0;
-      color: var(--muted2);
-      font-size: 13px;
-    }
-
-    .tracklist {
-      padding: 6px 0;
-    }
-
-    .album-label {
-      padding: 16px 20px 8px;
-      color: var(--muted2);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .track {
-      width: 100%;
-      border: 0;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      background: transparent;
-      color: var(--text);
-      text-align: left;
-      padding: 10px 18px;
-      display: grid;
-      grid-template-columns: 26px 48px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      cursor: pointer;
-      font: inherit;
-      transition: background .15s ease;
-    }
-
-    .track:hover {
-      background: rgba(255,255,255,.08);
-    }
-
-    .track.active {
-      background: rgba(255,255,255,.13);
-    }
-
-    .num {
-      color: var(--muted2);
-      font-size: 13px;
-      text-align: right;
-    }
-
-    .mini-cover {
-      width: 48px;
-      height: 48px;
-      border-radius: 9px;
-      object-fit: cover;
-      box-shadow: 0 6px 18px rgba(0,0,0,.28);
-      background: #222;
-    }
-
-    .track-title {
-      font-weight: 700;
-      letter-spacing: -.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-sub {
-      margin-top: 3px;
-      color: var(--muted2);
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rating {
-      font-weight: 800;
-      color: var(--text);
-      font-size: 14px;
-      min-width: 40px;
-      text-align: right;
-    }
-
-    .detail {
-      margin-top: 18px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: rgba(20,20,22,.72);
-      backdrop-filter: blur(30px);
-      padding: 20px;
-    }
-
-    .detail-top {
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .detail-cover {
-      width: 108px;
-      height: 108px;
-      border-radius: 20px;
-      object-fit: cover;
-      box-shadow: 0 18px 40px rgba(0,0,0,.4);
-      background: #222;
-    }
-
-    .eyebrow {
-      color: var(--muted2);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      margin-bottom: 7px;
-    }
-
-    .detail h3 {
-      margin: 0;
-      font-size: 28px;
-      line-height: 1.04;
-      letter-spacing: -.04em;
-    }
-
-    .detail-album {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .scorebar {
-      margin: 18px 0 17px;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.10);
-      overflow: hidden;
-    }
-
-    .scorebar > div {
-      height: 100%;
-      width: var(--score);
-      background: linear-gradient(90deg, #ff375f, #ff9f0a);
-      border-radius: inherit;
-      transition: width .25s ease;
-    }
-
-    .note-card {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 16px;
-      background: rgba(255,255,255,.055);
-      margin-top: 12px;
-    }
-
-    .note-card small {
-      color: var(--muted2);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-size: 11px;
-    }
-
-    .note-card p {
-      margin: 8px 0 0;
-      color: rgba(245,245,247,.82);
-      line-height: 1.55;
-      font-size: 15px;
-    }
-
-    .verdict {
-      margin-top: 18px;
-      border-radius: 24px;
-      padding: 18px;
-      background: linear-gradient(135deg, rgba(255,55,95,.19), rgba(255,159,10,.10));
-      border: 1px solid rgba(255,255,255,.12);
-    }
-
-    .verdict h3 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -.03em;
-    }
-
-    .verdict p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 14px;
-    }
-
-    @media (max-width: 940px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        position: static;
-      }
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 160px 1fr;
-        gap: 18px;
-        align-items: end;
-      }
-      .playlist-title {
-        margin-top: 0;
-        font-size: clamp(38px, 10vw, 58px);
-      }
-      .stats {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 650px) {
-      .page {
-        width: min(100% - 20px, 1180px);
-        padding-top: 18px;
-      }
-      .topbar {
-        margin-bottom: 18px;
-      }
-      .hero-grid {
-        display: block;
-      }
-      .cover-wrap {
-        width: 68%;
-        border-radius: 24px;
-      }
-      .playlist-title {
-        margin-top: 20px;
-      }
-      .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .track {
-        grid-template-columns: 22px 42px 1fr auto;
-        gap: 10px;
-        padding: 10px 12px;
-      }
-      .mini-cover {
-        width: 42px;
-        height: 42px;
-      }
-      .track-sub {
-        max-width: 170px;
-      }
-      .detail-top {
-        grid-template-columns: 82px 1fr;
-      }
-      .detail-cover {
-        width: 82px;
-        height: 82px;
-        border-radius: 16px;
-      }
-      .detail h3 {
-        font-size: 24px;
-      }
-    }
-  </style>
+@media (max-width:390px) {
+  .hero-card {
+    grid-template-columns:112px 1fr;
+    gap:14px;
+  }
+  h1 {
+    font-size:32px;
+  }
+  .bio {
+    font-size:13px;
+  }
+  .stat b {
+    font-size:16px;
+  }
+  .stat span {
+    font-size:10px;
+  }
+}
+</style>
 </head>
-<body style="--active-cover: url('https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png');">
-  <div class="page">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">5</div><span>Playlist Report</span></div>
-      <div>5SOS listening report</div>
-    </header>
+<body style="--active-cover:url('https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png')">
+<div class="app">
+  <header class="topbar">
+    <strong>Playlist Report</strong>
+    <span>5SOS listening report</span>
+  </header>
 
-    <main class="layout">
-      <section class="hero">
-        <div class="hero-grid">
-          <div class="cover-wrap">
-            <img id="heroCover" src="https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png" alt="Album cover">
-          </div>
-          <div>
-            <h1 class="playlist-title">Made from the 5SOS guide for Ilkin</h1>
-            <p class="bio">A small 5SOS listening report with my ratings, notes, and very honest reactions to every song.</p>
-          </div>
+  <main class="grid">
+    <section class="hero">
+      <div class="hero-card">
+        <img class="cover" id="heroCover" src="https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png" alt="">
+        <div>
+          <h1>Made from the 5SOS guide for Ilkin</h1>
+          <p class="bio">A small 5SOS listening report with my ratings, notes, and very honest reactions to every song.</p>
         </div>
+      </div>
 
-        <div class="stats">
-          <div class="stat"><b>8.7/10</b><span>Average rating</span></div>
-          <div class="stat"><b>12</b><span>Perfect scores</span></div>
-          <div class="stat"><b>20</b><span>Songs rated 9+</span></div>
-          <div class="stat"><b>32</b><span>Total songs</span></div>
-        </div>
+      <div class="stats">
+        <div class="stat"><b>8.7/10</b><span>Average</span></div>
+        <div class="stat"><b>12</b><span>Perfect</span></div>
+        <div class="stat"><b>20</b><span>Rated 9+</span></div>
+        <div class="stat"><b>32</b><span>Songs</span></div>
+      </div>
 
-        <div class="verdict">
-          <h3>Stats summary</h3>
-          <p>The playlist averaged 8.7/10, had 12 different 10/10 ratings, and somehow kept changing the favorite song. Lowest score went to Babylon, but the overall report is still very strongly positive.</p>
-        </div>
-      </section>
+      <div class="summary">
+        <h3>Stats summary</h3>
+        <p>The playlist averaged 8.7/10, had 12 perfect scores, and the lowest score went to Babylon. Overall, dangerously strong playlist.</p>
+      </div>
+    </section>
 
-      <section>
-        <div class="controls" id="filters"></div>
-
-        <div class="music-panel">
-          <div class="panel-head">
+    <section>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
             <div>
               <h2>Song ratings</h2>
-              <p>Tap a song to open the deeper note.</p>
+              <p>Tap any song to see the review.</p>
             </div>
-            <div style="color: var(--muted2); font-size: 13px;">32 songs</div>
+            <div class="count">32 songs</div>
           </div>
-          <div class="tracklist" id="tracklist"></div>
+          <div class="filters" id="filters"></div>
         </div>
+        <div class="tracklist" id="tracklist"></div>
+      </div>
 
-        <aside class="detail" id="detail"></aside>
-      </section>
-    </main>
-  </div>
+      <aside class="desktop-detail" id="desktopDetail"></aside>
+    </section>
+  </main>
+</div>
 
-  <script>
-    const songs = [{"title": "Bad Omen", "rating": 7, "album": "5SOS5", "note": "Movie trailers vibes, summer, running.", "reaction": "Cinematic, fast, and very summer-coded. Feels like it belongs in the part of a movie trailer where somebody starts sprinting toward something important.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "You don’t go to parties", "rating": 10, "album": "5SOS5", "note": "I love the lyrics and the idea of the song, this is soooo good, love, vibes. Fav so far.", "reaction": "This was the first serious favorite. The idea of the song is so good, and the lyrics made it feel more personal than expected.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "easy for you to say", "rating": 10, "album": "5SOS5", "note": "OMG THIS IS SO FIRE, I LOVE THE WAY IT SOUNDS. Another fav.", "reaction": "Immediate yes. The sound is the main thing here. It just works instantly and feels like one of those songs that gets better when it is loud.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "moodswings", "rating": 6, "album": "5SOS5", "note": "I like this song the least so far, but its still pretty good and nice lyrics.", "reaction": "Not bad at all, just weaker compared to everything around it. The lyrics are still nice, but it did not hit as hard as the others.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "Lover of Mine", "rating": 8, "album": "CALM", "note": "I LOVEEE Lyrics on this song so so much, this reminded me of Harry Potter for some reason lol!", "reaction": "The lyrics are definitely the main thing. Also, no idea why, but it somehow has a magical, Harry Potter-ish feeling in my brain.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Lonely Heart", "rating": 8, "album": "CALM", "note": "This album is so beautiful overall, a lot of songs with nice lyrics.", "reaction": "This is where the album started feeling really consistent. Beautiful sound, strong lyrics, and very easy to sit with.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "High", "rating": 10, "album": "CALM", "note": "THIS IS BEST SONG SO FAR I LOVE ITTTTT, amazing lyrics and sounds so good.", "reaction": "This was one of the first moments where the favorite changed again. Amazing lyrics, really clean sound, and just a very strong song overall.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Teeth", "rating": 9, "album": "CALM", "note": "WAIT I HEARD THIS BEFORE ON TIKTOK OR SOMETHIIING, this is great, this album was so good.", "reaction": "I definitely heard this somewhere before. It has that recognizable energy, but it is still genuinely great outside of the TikTok memory.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Everyone’s a star", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay this is my fav song now, I HEARD THIS IN SOME EDITS ON TIKTOK I THINK THOOO.", "reaction": "Another favorite switch. This has that edit-song quality where it feels instantly familiar and very replayable.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "No. 1 Obsession", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay this is like the greatest album ever ngl.", "reaction": "At this point the album started winning too much. The sound, the energy, the whole direction felt so strong.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "I’m Scared I’ll Never Sleep Again", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Beautiful, beautiful. I love this vibe so much.", "reaction": "Smooth, pretty, and very late-night. This one has the kind of vibe that makes you stop doing other things and just listen.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Ghost", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "BEAUTIFULLL GODDAMN WHAT A SONG, so smooth.", "reaction": "The smoothness is insane. Beautiful song, easy 10, and one of the clearest standouts from the whole list.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "istillfeelthesame", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "This is def a long night ride type of a song.", "reaction": "This is exactly a long night ride song. Not even necessarily sad, just reflective and road-at-night coded.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Start over", "rating": 6, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Another weak song for me tbh, would be nice in a car tho I think, lyrics not really relatable tho.", "reaction": "One of the weaker ones for me. It would probably work better in a car, but the lyrics did not connect with me as much.", "cover": "https://5sos.com/cdn/shop/files/lukefront.png?v=1760623668&width=1000"}, {"title": "Chest", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay no joke this is my fav song now fr fr.", "reaction": "Another favorite overwrite. This one hit hard enough that the whole ranking system became unstable again.", "cover": "https://aus.5sos.com/cdn/shop/files/ASH-5SOS-FRONTCD.png?v=1762451770&width=1000"}, {"title": "The rocks", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "This entire album is just INCREDIBLE, the whole album kinda reminds me of MCR Danger Days album, also this is my fav song now.", "reaction": "This is where the album fully won. It reminded me of MCR Danger Days in the best way, and yes, the favorite changed again.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Youngblood", "rating": 9, "album": "Youngblood", "note": "I like this, made me want to dance, I love this vibe.", "reaction": "Fun, energetic, and very easy to understand why it is one of the big ones. This one made me want to move.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Lie to me", "rating": 10, "album": "Youngblood", "note": "Fun fact I actually love short songs, this was just incredible!", "reaction": "Short songs are underrated, and this one uses the time perfectly. No dragging, no filler, just very strong.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "If Walls Could Talk", "rating": 9, "album": "Youngblood", "note": "The lyrics are just a chef’s kiss, genuinely so good.", "reaction": "The lyrics carried this one in the best way. Very well-written and genuinely satisfying to listen to.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Why Won’t You Love Me", "rating": 8, "album": "Youngblood", "note": "The hook is so catchy on this.", "reaction": "The hook is the whole thing here. It gets stuck very easily and makes the song feel bigger than expected.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Ghost of You", "rating": 9, "album": "Youngblood", "note": "What’s up with them and always make a songs about ghosts absolute bangers.", "reaction": "Apparently if 5SOS mentions ghosts, the song has to be good. This one is another emotional banger.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Babylon", "rating": 5, "album": "Youngblood", "note": "Not for me, idk, didn’t feel the song.", "reaction": "This was the clearest miss for me. Not awful, just not my type and I did not really feel it.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "English Love Affair", "rating": 9, "album": "5 Seconds of Summer", "note": "THIS IS SOOOO FUUUUUUN, I LOVED IT.", "reaction": "This one is just fun. It has that older pop-rock energy and does not need to be overanalyzed.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "Close as Strangers", "rating": 10, "album": "5 Seconds of Summer", "note": "Beautiful song, this song is pure beauty.", "reaction": "Pure beauty is honestly the best description. Soft, emotional, and one of the easiest 10s.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "Amnesia", "rating": 8, "album": "5 Seconds of Summer", "note": "So emotional, so far listening to everything in order is such an emotional roller coaster.", "reaction": "Very emotional, and by this point listening in order started feeling like a full emotional timeline instead of just a playlist.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "The Jet Black Heart", "rating": 10, "album": "Sounds Good Feels Good", "note": "Need more songs like this, this is FIRE.", "reaction": "This is exactly the kind of pop-rock sound I like. Strong, dramatic, and very replayable.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "The Girl Who Cried Wolf", "rating": 7, "album": "Sounds Good Feels Good", "note": "SO SO SOOO GOOD.", "reaction": "Really good, even if the rating is not as high as the reaction sounds. The old pop-rock feeling still works a lot here.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Broken Home", "rating": 8, "album": "Sounds Good Feels Good", "note": "This is so old pop rock coded. Love it.", "reaction": "This feels very old pop-rock coded, and that is a compliment. It has that older-school emotional band sound.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "San Francisco", "rating": 10, "album": "Sounds Good Feels Good", "note": "I went to San Francisco a few months ago so automatic 10/10.", "reaction": "This is the most unfair 10, but it is valid. Personal connection bonus applied immediately.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Outer Space / Carry On", "rating": 8, "album": "Sounds Good Feels Good", "note": "Beautiful, music like this touches my soul… THE DOUBLE SONGS IN ONE IS INSANE BTW, I LOVE THIS.", "reaction": "The double-song structure is insane in a good way. This one feels big, emotional, and very album-ending.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Wherever You Are", "rating": 6, "album": "Early 5SOS", "note": "Didn’t feel it that much.", "reaction": "Not really for me. It is fine, but compared to the stronger emotional songs, this did not hit much.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "The Only Reason", "rating": 10, "album": "Early 5SOS", "note": "Once again, a lil old pop rock, this gives me high school vibes idk.", "reaction": "This has that older pop-rock, high-school-memory kind of feeling. Very easy 10 because it hits a specific nostalgic lane.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}];
-    let selectedIndex = 0;
-    let activeAlbum = "All";
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet"></aside>
 
-    const tracklist = document.getElementById("tracklist");
-    const detail = document.getElementById("detail");
-    const heroCover = document.getElementById("heroCover");
+<script>
+const songs = [{"title": "Bad Omen", "rating": 7, "album": "5SOS5", "note": "Movie trailers vibes, summer, running.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "You don’t go to parties", "rating": 10, "album": "5SOS5", "note": "I love the lyrics and the idea of the song, this is soooo good, love, vibes. Fav so far.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "easy for you to say", "rating": 10, "album": "5SOS5", "note": "OMG THIS IS SO FIRE, I LOVE THE WAY IT SOUNDS. Another fav.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "moodswings", "rating": 6, "album": "5SOS5", "note": "I like this song the least so far, but its still pretty good and nice lyrics.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ed/5_Seconds_of_Summer_-_5SOS5.png"}, {"title": "Lover of Mine", "rating": 8, "album": "CALM", "note": "I LOVEEE Lyrics on this song so so much, this reminded me of Harry Potter for some reason lol!", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Lonely Heart", "rating": 8, "album": "CALM", "note": "This album is so beautiful overall, a lot of songs with nice lyrics.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "High", "rating": 10, "album": "CALM", "note": "THIS IS BEST SONG SO FAR I LOVE ITTTTT, amazing lyrics and sounds so good.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Teeth", "rating": 9, "album": "CALM", "note": "WAIT I HEARD THIS BEFORE ON TIKTOK OR SOMETHIIING, this is great, this album was so good.", "cover": "https://upload.wikimedia.org/wikipedia/en/c/c0/5_Seconds_of_Summer_-_Calm.png"}, {"title": "Everyone’s a star", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay this is my fav song now, I HEARD THIS IN SOME EDITS ON TIKTOK I THINK THOOO.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "No. 1 Obsession", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay this is like the greatest album ever ngl.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "I’m Scared I’ll Never Sleep Again", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Beautiful, beautiful. I love this vibe so much.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Ghost", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "BEAUTIFULLL GODDAMN WHAT A SONG, so smooth.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "istillfeelthesame", "rating": 9, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "This is def a long night ride type of a song.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Start over", "rating": 6, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Another weak song for me tbh, would be nice in a car tho I think, lyrics not really relatable tho.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Chest", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "Okay no joke this is my fav song now fr fr.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "The rocks", "rating": 10, "album": "EVERYONE’S A STAR! Fully Evolved", "note": "This entire album is just INCREDIBLE, the whole album kinda reminds me of MCR Danger Days album, also this is my fav song now.", "cover": "https://5sos.com/cdn/shop/files/CD_ST_resized.png?v=1762446852&width=1000"}, {"title": "Youngblood", "rating": 9, "album": "Youngblood", "note": "I like this, made me want to dance, I love this vibe.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Lie to me", "rating": 10, "album": "Youngblood", "note": "Fun fact I actually love short songs, this was just incredible!", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "If Walls Could Talk", "rating": 9, "album": "Youngblood", "note": "The lyrics are just a chef’s kiss, genuinely so good.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Why Won’t You Love Me", "rating": 8, "album": "Youngblood", "note": "The hook is so catchy on this.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Ghost of You", "rating": 9, "album": "Youngblood", "note": "What’s up with them and always make a songs about ghosts absolute bangers.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "Babylon", "rating": 5, "album": "Youngblood", "note": "Not for me, idk, didn’t feel the song.", "cover": "https://upload.wikimedia.org/wikipedia/en/e/ea/5_Seconds_of_Summer_Youngblood.png"}, {"title": "English Love Affair", "rating": 9, "album": "5 Seconds of Summer", "note": "THIS IS SOOOO FUUUUUUN, I LOVED IT.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "Close as Strangers", "rating": 10, "album": "5 Seconds of Summer", "note": "Beautiful song, this song is pure beauty.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "Amnesia", "rating": 8, "album": "5 Seconds of Summer", "note": "So emotional, so far listening to everything in order is such an emotional roller coaster.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "The Jet Black Heart", "rating": 10, "album": "Sounds Good Feels Good", "note": "Need more songs like this, this is FIRE.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "The Girl Who Cried Wolf", "rating": 7, "album": "Sounds Good Feels Good", "note": "SO SO SOOO GOOD.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Broken Home", "rating": 8, "album": "Sounds Good Feels Good", "note": "This is so old pop rock coded. Love it.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "San Francisco", "rating": 10, "album": "Sounds Good Feels Good", "note": "I went to San Francisco a few months ago so automatic 10/10.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Outer Space / Carry On", "rating": 8, "album": "Sounds Good Feels Good", "note": "Beautiful, music like this touches my soul… THE DOUBLE SONGS IN ONE IS INSANE BTW, I LOVE THIS.", "cover": "https://upload.wikimedia.org/wikipedia/en/8/83/5_Seconds_of_Summer_-_Sounds_Good_Feels_Good.png"}, {"title": "Wherever You Are", "rating": 6, "album": "Early 5SOS", "note": "Didn’t feel it that much.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}, {"title": "The Only Reason", "rating": 10, "album": "Early 5SOS", "note": "Once again, a lil old pop rock, this gives me high school vibes idk.", "cover": "https://upload.wikimedia.org/wikipedia/en/5/53/5_Seconds_of_Summer_-_5_Seconds_of_Summer.png"}];
+let selectedIndex = 0;
+let activeAlbum = "All";
 
-    function escapeHtml(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
+const tracklist = document.getElementById("tracklist");
+const filters = document.getElementById("filters");
+const desktopDetail = document.getElementById("desktopDetail");
+const sheet = document.getElementById("sheet");
+const backdrop = document.getElementById("backdrop");
+const heroCover = document.getElementById("heroCover");
 
-    function renderTracks() {
-      tracklist.innerHTML = "";
-      const filtered = songs
-        .map((song, index) => ({...song, index}))
-        .filter(song => activeAlbum === "All" || song.album === activeAlbum);
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
 
-      let lastAlbum = "";
-      filtered.forEach(song => {
-        if (song.album !== lastAlbum) {
-          const label = document.createElement("div");
-          label.className = "album-label";
-          label.textContent = song.album;
-          tracklist.appendChild(label);
-          lastAlbum = song.album;
-        }
+function uniqueAlbums() {
+  return ["All", ...new Set(songs.map(song => song.album))];
+}
 
-        const btn = document.createElement("button");
-        btn.className = "track" + (song.index === selectedIndex ? " active" : "");
-        btn.onclick = () => selectSong(song.index);
-        btn.innerHTML = `
-          <div class="num">${song.index + 1}</div>
-          <img class="mini-cover" src="${song.cover}" alt="">
-          <div>
-            <div class="track-title">${escapeHtml(song.title)}</div>
-            <div class="track-sub">${escapeHtml(song.note)}</div>
-          </div>
-          <div class="rating">${song.rating}/10</div>
-        `;
-        tracklist.appendChild(btn);
-      });
-    }
+function renderFilters() {
+  filters.innerHTML = uniqueAlbums().map(album => `
+    <button class="filter ${album === activeAlbum ? "active" : ""}" data-album="${escapeHtml(album)}">${escapeHtml(album)}</button>
+  `).join("");
 
-    function selectSong(index) {
-      selectedIndex = index;
-      const song = songs[index];
-      document.body.style.setProperty("--active-cover", `url('${song.cover}')`);
-      heroCover.src = song.cover;
+  filters.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+      activeAlbum = button.dataset.album;
+      renderFilters();
       renderTracks();
-      renderDetail();
+    });
+  });
+}
+
+function renderTracks() {
+  tracklist.innerHTML = "";
+  const filtered = songs
+    .map((song, index) => ({...song, index}))
+    .filter(song => activeAlbum === "All" || song.album === activeAlbum);
+
+  let lastAlbum = "";
+  filtered.forEach(song => {
+    if (song.album !== lastAlbum) {
+      const label = document.createElement("div");
+      label.className = "album-label";
+      label.textContent = song.album;
+      tracklist.appendChild(label);
+      lastAlbum = song.album;
     }
 
-    function renderDetail() {
-      const song = songs[selectedIndex];
-      detail.innerHTML = `
-        <div class="detail-top">
-          <img class="detail-cover" src="${song.cover}" alt="">
-          <div>
-            <div class="eyebrow">Selected song</div>
-            <h3>${escapeHtml(song.title)}</h3>
-            <div class="detail-album">${escapeHtml(song.album)} · ${song.rating}/10</div>
-          </div>
-        </div>
+    const row = document.createElement("button");
+    row.className = "track" + (song.index === selectedIndex ? " active" : "");
+    row.addEventListener("click", () => selectSong(song.index, true));
+    row.innerHTML = `
+      <div class="number">${song.index + 1}</div>
+      <img class="mini-cover" src="${song.cover}" alt="">
+      <div class="track-main">
+        <div class="track-name">${escapeHtml(song.title)}</div>
+        <div class="track-note">${escapeHtml(song.note)}</div>
+      </div>
+      <div class="score">${song.rating}/10</div>
+    `;
+    tracklist.appendChild(row);
+  });
+}
 
-        <div class="scorebar" style="--score: ${song.rating * 10}%;">
-          <div></div>
-        </div>
+function setActiveCover(song) {
+  document.body.style.setProperty("--active-cover", `url('${song.cover}')`);
+  heroCover.src = song.cover;
+}
 
-        <div class="note-card">
-          <small>Original note</small>
-          <p>${escapeHtml(song.note)}</p>
-        </div>
+function selectSong(index, openSheet = false) {
+  selectedIndex = index;
+  const song = songs[index];
+  setActiveCover(song);
+  renderTracks();
+  renderDesktopDetail();
+  renderSheet();
 
-        <div class="note-card">
-          <small>Depth note</small>
-          <p>${escapeHtml(song.reaction)}</p>
-        </div>
-      `;
-    }
+  if (openSheet && window.matchMedia("(max-width: 820px)").matches) {
+    showSheet();
+  }
+}
 
-    function renderFilters() {
-      const filters = document.getElementById("filters");
-      const albums = ["All", ...new Set(songs.map(song => song.album))];
+function renderDesktopDetail() {
+  const song = songs[selectedIndex];
+  desktopDetail.innerHTML = `
+    <img class="detail-cover" src="${song.cover}" alt="">
+    <div>
+      <div class="eyebrow">Selected song</div>
+      <h3>${escapeHtml(song.title)}</h3>
+      <div class="meta">${escapeHtml(song.album)} · ${song.rating}/10</div>
+      <div class="bar" style="--score:${song.rating * 10}%"><span></span></div>
+      <p class="note">${escapeHtml(song.note)}</p>
+    </div>
+  `;
+}
 
-      filters.innerHTML = albums.map(album => `
-        <button class="filter ${album === activeAlbum ? "active" : ""}" data-album="${escapeHtml(album)}">
-          ${escapeHtml(album)}
-        </button>
-      `).join("");
+function renderSheet() {
+  const song = songs[selectedIndex];
+  sheet.innerHTML = `
+    <div class="handle"></div>
+    <button class="close" onclick="hideSheet()">×</button>
+    <div class="sheet-top">
+      <img class="sheet-cover" src="${song.cover}" alt="">
+      <div>
+        <div class="eyebrow">Song review</div>
+        <h3>${escapeHtml(song.title)}</h3>
+        <div class="meta">${escapeHtml(song.album)} · ${song.rating}/10</div>
+      </div>
+    </div>
+    <div class="bar" style="--score:${song.rating * 10}%"><span></span></div>
+    <div class="sheet-note">
+      <small>My note</small>
+      <p class="note">${escapeHtml(song.note)}</p>
+    </div>
+  `;
+}
 
-      filters.querySelectorAll(".filter").forEach(button => {
-        button.addEventListener("click", () => {
-          activeAlbum = button.dataset.album;
-          renderFilters();
-          renderTracks();
-        });
-      });
-    }
+function showSheet() {
+  backdrop.classList.add("show");
+  sheet.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
 
-    renderFilters();
-    renderTracks();
-    renderDetail();
-  </script>
+function hideSheet() {
+  backdrop.classList.remove("show");
+  sheet.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+backdrop.addEventListener("click", hideSheet);
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape") hideSheet();
+});
+
+renderFilters();
+renderTracks();
+renderDesktopDetail();
+renderSheet();
+</script>
 </body>
 </html>
